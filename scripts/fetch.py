@@ -24,10 +24,22 @@ def store_of(platforms, title, text):
         return "prime"
     for key, sid in (("epic games", "epic"), ("steam", "steam"), ("gog", "gog"),
                      ("itch.io", "itch"), ("ubisoft", "ubisoft"), ("battle.net", "battlenet"),
-                     ("ea app", "ea"), ("origin", "ea"), ("android", "android")):
+                     ("ea app", "ea"), ("origin", "ea"), ("android", "android"),
+                     ("ios", "ios"), ("vr", "vr"), ("drm-free", "drm")):
         if key in p:
             return sid
+    if "stove" in blob:
+        return "stove"
     return "outro"
+
+
+STORE_WORDS = r"(steam|epic games|gog|indiegala|prime gaming|itch\.?io|mobile|android|ios|stove|ubisoft|pc)"
+
+
+def clean_title(t):
+    t = re.sub(r"\s*\(" + STORE_WORDS + r"\)", "", t, flags=re.I)
+    t = re.sub(r"\s+(steam key|giveaway|key)\s*$", "", t, flags=re.I)
+    return t.strip()
 
 
 def iso(s):
@@ -52,6 +64,8 @@ def from_epic():
         for m in e.get("offerMappings") or []:
             slug = slug or m.get("pageSlug")
         slug = (slug or "").split("/")[0]
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+            slug = ""  # ex.: jogo mistério da Epic vem com "[]"
         img = None
         for k in e.get("keyImages") or []:
             if k.get("type") in ("OfferImageWide", "DieselStoreFrontWide"):
@@ -83,7 +97,7 @@ def from_gamerpower():
     out = []
     for g in get("https://www.gamerpower.com/api/giveaways?type=game"):
         store = store_of(g.get("platforms", ""), g.get("title", ""), g.get("instructions", ""))
-        title = re.sub(r"\s*\((Steam|Epic Games|GOG|IndieGala|Prime Gaming|Itch\.io)\)\s*|\s*Giveaway\s*$", "", g["title"]).strip()
+        title = clean_title(g["title"])
         out.append({
             "id": f"gp-{g['id']}",
             "title": title,
