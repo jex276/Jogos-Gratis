@@ -7,5 +7,5 @@ itch.io e outras lojas. Escolhes os que queres e a app abre-os um a um para os r
 - **Estado:** v0.1, ver [`MEMORY.md`](MEMORY.md)
 - **Como funciona:** [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) · **Instalar:** [`docs/INSTALACAO.md`](docs/INSTALACAO.md)
 
-A lista é atualizada de 3 em 3 horas pelo GitHub Actions a partir das APIs públicas da Epic e do
+A lista é atualizada uma vez por semana (quinta-feira à tarde, quando a Epic troca os jogos) pelo GitHub Actions a partir das APIs públicas da Epic e do
 [GamerPower](https://www.gamerpower.com). Não há contas nem palavras-passe: o resgate faz-se na loja.
