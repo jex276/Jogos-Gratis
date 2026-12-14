@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jogos Grátis</title>
+<meta name="theme-color" content="#0f1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1020;--card:#1a1b33;--line:#2b2d52;--ink:#eef0ff;--mute:#9a9cc4;--acc:#ffd23f;--ok:#3ddc97;
+--epic:#e6e6e6;--steam:#66c0f4;--gog:#b36bff;--prime:#00a8e1;--itch:#fa5c5c;--ubisoft:#4c8dff;--android:#3ddc84;--outro:#9a9cc4}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+h1,h2,.disp{font-family:"Chakra Petch",system-ui,sans-serif;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent)}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{font-size:28px;margin:0;line-height:1.05;flex:1}
+.top h1 b{color:var(--acc)}
+.icon-btn{width:44px;height:44px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:20px}
+.meta{color:var(--mute);font-size:13px;margin:2px 0 10px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;min-height:44px;border-radius:12px;background:var(--card);font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--acc);color:#1a1300}
+.tabs small{opacity:.7;font-weight:500}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.chips button.on{border-color:var(--c,var(--acc));color:var(--ink);background:color-mix(in srgb,var(--c,var(--acc)) 18%,transparent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Jogos <b>Grátis</b></h1>
+    <button class="icon-btn" id="bell" aria-label="Ativar avisos de jogos novos" title="Avisos">🔔</button>
+    <button class="icon-btn" id="reload" aria-label="Atualizar lista" title="Atualizar">⟳</button>
+  </div>
+  <p class="meta" id="meta">A carregar…</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<style>
+main{padding:4px 16px 0;max-width:1240px;margin:0 auto;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;position:relative}
+.card.sel{border-color:var(--acc)}
+.card.done{opacity:.55}
+.pic{aspect-ratio:16/9;background:#25264a center/cover no-repeat;position:relative}
+.badge{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(0,0,0,.72);color:var(--c)}
+.new{position:absolute;right:10px;top:10px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--acc);color:#1a1300}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h2{font-size:19px;line-height:1.15;margin:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.row s{opacity:.8}
+.row .soon{color:var(--acc);font-weight:600}
+.desc{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.pick{flex:1;min-height:44px;border-radius:12px;background:#25264a;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.card.sel .pick{background:var(--acc);color:#1a1300}
+.open,.more{min-height:44px;min-width:44px;border-radius:12px;background:#25264a;display:grid;place-items:center;text-decoration:none;color:var(--ink);padding:0 12px;font-weight:600;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:48px 16px}
+.empty b{display:block;font-family:"Chakra Petch";font-size:22px;color:var(--ink);margin-bottom:6px}
+</style>
+<main id="list"></main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);display:flex;gap:8px;justify-content:center;z-index:6}
+.bar[hidden]{display:none}
+.bar .go{flex:1;max-width:520px;min-height:54px;border-radius:16px;background:var(--acc);color:#1a1300;font-weight:700;font-size:17px;box-shadow:0 8px 30px rgba(255,210,63,.25)}
+.bar .clr{min-height:54px;padding:0 16px;border-radius:16px;background:var(--card);font-weight:600}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(520px,100vw);max-width:100vw;margin:auto auto 0}
+dialog::backdrop{background:rgba(5,5,15,.75)}
+.sheet{background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet .step{color:var(--mute);font-size:13px;display:flex;justify-content:space-between}
+.sheet .pic{border-radius:14px;margin:10px 0;aspect-ratio:2/1}
+.sheet h2{margin:0 0 4px;font-size:24px;line-height:1.1}
+.sheet .tip{font-size:14px;color:var(--mute);margin:6px 0 14px}
+.sheet .big{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--acc);color:#1a1300;font-weight:700;font-size:17px;text-decoration:none}
+.sheet .two{display:flex;gap:8px;margin-top:8px}
+.sheet .two button{flex:1;min-height:48px;border-radius:14px;background:#25264a;font-weight:600}
+.sheet .two .yes{background:var(--ok);color:#00230f}
+.prog{height:4px;background:#25264a;border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;z-index:20;max-width:90vw}
+</style>
+<div class="bar" id="bar" hidden>
+  <button class="clr" id="clear">Limpar</button>
+  <button class="go" id="go"></button>
+</div>
+<dialog id="dlg"><div class="sheet" id="sheet"></div></dialog>
+
+<script>
+{
+const STORES={epic:['Epic Games','var(--epic)'],steam:['Steam','var(--steam)'],gog:['GOG','var(--gog)'],prime:['Prime Gaming','var(--prime)'],itch:['itch.io','var(--itch)'],ubisoft:['Ubisoft','var(--ubisoft)'],battlenet:['Battle.net','var(--outro)'],ea:['EA','var(--outro)'],android:['Android','var(--android)'],outro:['Outros','var(--outro)']};
+const KEY='jg-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'#';
+let S={claimed:{},hidden:{},sel:[],seen:null,tab:'agora',stores:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let DATA={games:[]},newIds=new Set(),queue=[],qi=0;
+const $=id=>document.getElementById(id);
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+
+function left(end){
+  if(!end)return '';
+  const ms=new Date(end)-Date.now();if(ms<0)return 'terminou';
+  const h=Math.round(ms/36e5);
+  return h<48?`acaba em ${h} h`:`acaba em ${Math.round(h/24)} dias`;
+}
+function startsIn(start){
+  if(!start)return 'brevemente';
+  const d=new Date(start);
+  return 'a partir de '+d.toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'});
+}
+function inTab(g){
+  if(S.hidden[g.id])return false;
+  if(S.tab==='feitos')return !!S.claimed[g.id];
+  if(S.claimed[g.id])return false;
+  if(g.status!==S.tab)return false;
+  if(g.end&&new Date(g.end)<Date.now())return false;
+  return true;
+}
+function visible(){
+  return DATA.games.filter(g=>inTab(g)&&(!S.stores.length||S.stores.includes(g.store)))
+    .sort((a,b)=>(newIds.has(b.id)-newIds.has(a.id))||((a.end?new Date(a.end):9e15)-(b.end?new Date(b.end):9e15)));
+}
+
+function renderTabs(){
+  const n=t=>DATA.games.filter(g=>{const o=S.tab;S.tab=t;const r=inTab(g);S.tab=o;return r}).length;
+  $('tabs').innerHTML=[['agora','Grátis agora'],['brevemente','Brevemente'],['feitos','Resgatados']]
+    .map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l} <small>${n(k)}</small></button>`).join('');
+  const present=[...new Set(DATA.games.map(g=>g.store))].sort((a,b)=>Object.keys(STORES).indexOf(a)-Object.keys(STORES).indexOf(b));
+  $('chips').innerHTML=`<button data-store="" class="${S.stores.length?'':'on'}">Todas</button>`+
+    present.map(s=>`<button data-store="${s}" class="${S.stores.includes(s)?'on':''}" style="--c:${STORES[s]?.[1]||'var(--outro)'}">${esc(STORES[s]?.[0]||s)}</button>`).join('');
+}
+
+function card(g){
+  const st=STORES[g.store]||STORES.outro, sel=S.sel.includes(g.id), done=!!S.claimed[g.id];
+  const img=g.image&&/^https:\/\//.test(g.image)?`style="background-image:url('${esc(g.image)}')"`:'';
+  const when=g.status==='brevemente'?`<span class="soon">${esc(startsIn(g.start))}</span>`:(g.end?`<span class="soon">${esc(left(g.end))}</span>`:'<span>sem data de fim</span>');
+  const pick=S.tab==='agora'?`<button class="pick" data-pick="${esc(g.id)}">${sel?'✓ Selecionado':'Selecionar'}</button>`
+    :S.tab==='feitos'?`<button class="pick" data-undo="${esc(g.id)}">Desmarcar</button>`:`<button class="pick" data-hide="${esc(g.id)}">Não me interessa</button>`;
+  return `<article class="card${sel?' sel':''}${done&&S.tab!=='feitos'?' done':''}">
+    <div class="pic" ${img}><span class="badge" style="--c:${st[1]}">${esc(st[0])}</span>${newIds.has(g.id)?'<span class="new">NOVO</span>':''}</div>
+    <div class="body"><h2>${esc(g.title)}</h2>
+      <div class="row">${when}${g.worth?`<s>${esc(g.worth)}</s>`:''}</div>
+      ${g.desc?`<p class="desc">${esc(g.desc)}</p>`:''}
+      <div class="acts">${pick}<a class="open" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener" aria-label="Abrir na loja">Abrir ↗</a>${S.tab==='agora'?`<button class="more" data-hide="${esc(g.id)}" aria-label="Esconder">✕</button>`:''}</div>
+    </div></article>`;
+}
+
+function render(){
+  renderTabs();
+  const v=visible();
+  $('list').innerHTML=v.length?v.map(card).join(''):
+    `<div class="empty"><b>${S.tab==='feitos'?'Ainda nada resgatado':'Nada por aqui'}</b>${S.tab==='agora'?'Já resgataste tudo ou não há ofertas nestas lojas. Volta mais tarde.':S.tab==='brevemente'?'A Epic costuma anunciar os próximos às quintas-feiras.':'Os jogos que marcares como resgatados aparecem aqui.'}</div>`;
+  const n=S.sel.filter(id=>DATA.games.some(g=>g.id===id&&!S.claimed[id])).length;
+  $('bar').hidden=!(n&&S.tab==='agora');
+  $('go').textContent=`Resgatar ${n} ${n===1?'jogo':'jogos'} →`;
+}
+
+function openQueue(){
+  queue=S.sel.map(id=>DATA.games.find(g=>g.id===id)).filter(g=>g&&!S.claimed[g.id]);
+  qi=0;if(!queue.length)return;
+  showStep();$('dlg').showModal();
+}
+function showStep(){
+  if(qi>=queue.length){
+    $('sheet').innerHTML=`<h2 class="disp">Fila concluída 🎉</h2><p class="tip">Os jogos resgatados passaram para o separador «Resgatados».</p><a class="big" href="#" id="fin">Fechar</a>`;
+    return;
+  }
+  const g=queue[qi],st=STORES[g.store]||STORES.outro;
+  const tip={epic:'Na página da Epic toca em «Obter» e confirma a encomenda de 0 €.',steam:'Na Steam toca em «Adicionar à conta».',gog:'Na GOG, a oferta costuma estar num banner na página inicial: toca em «Add to library».',prime:'Na Prime Gaming toca em «Resgatar»; alguns jogos dão um código para outra loja.'}[g.store]||'Segue as instruções da página para adicionar o jogo à tua conta.';
+  const img=g.image&&/^https:\/\//.test(g.image)?`style="background-image:url('${esc(g.image)}')"`:'';
+  $('sheet').innerHTML=`<div class="step"><span>${qi+1} de ${queue.length}</span><span style="color:${st[1]}">${esc(st[0])}</span></div>
+   <div class="prog"><i style="width:${qi/queue.length*100}%"></i></div>
+   <div class="pic" ${img}></div><h2 class="disp">${esc(g.title)}</h2><p class="tip">${esc(tip)}</p>
+   <a class="big" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">Abrir na loja ↗</a>
+   <div class="two"><button data-q="skip">Saltar</button><button class="yes" data-q="ok">Já resgatei ✓</button></div>`;
+}
+
+async function load(force){
+  $('meta').textContent='A carregar…';
+  try{
+    const r=await fetch('games.json?t='+(force?Date.now():Math.floor(Date.now()/6e5)),{cache:'no-store'});
+    DATA=await r.json();
+  }catch(e){
+    $('meta').textContent='Sem ligação — a mostrar a última lista guardada.';
+    try{DATA=JSON.parse(localStorage.getItem(KEY+'-data'))||DATA}catch(_){}
+    render();return;
+  }
+  try{localStorage.setItem(KEY+'-data',JSON.stringify(DATA))}catch(e){}
+  const ids=DATA.games.map(g=>g.id);
+  if(S.seen){newIds=new Set(ids.filter(id=>!S.seen.includes(id)))}
+  S.seen=ids;save();
+  const up=DATA.updated?new Date(DATA.updated):null;
+  $('meta').textContent=(up?'Lista verificada '+up.toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Lista ainda não gerada')+(newIds.size?` · ${newIds.size} novo${newIds.size>1?'s':''}`:'');
+  render();
+  if(navigator.serviceWorker?.controller)navigator.serviceWorker.controller.postMessage({known:ids});
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  const d=t.dataset;
+  if(d.tab){S.tab=d.tab;save();render();scrollTo({top:0})}
+  else if(d.store!==undefined){
+    if(!d.store)S.stores=[];else S.stores=S.stores.includes(d.store)?S.stores.filter(s=>s!==d.store):[...S.stores,d.store];
+    save();render();
+  }
+  else if(d.pick){S.sel=S.sel.includes(d.pick)?S.sel.filter(x=>x!==d.pick):[...S.sel,d.pick];save();render()}
+  else if(d.hide){S.hidden[d.hide]=1;S.sel=S.sel.filter(x=>x!==d.hide);save();render();toast('Escondido')}
+  else if(d.undo){delete S.claimed[d.undo];save();render()}
+  else if(d.q){
+    const g=queue[qi];
+    if(d.q==='ok'){S.claimed[g.id]=Date.now();S.sel=S.sel.filter(x=>x!==g.id);save()}
+    qi++;showStep();
+  }
+  else if(t.id==='fin'){e.preventDefault();$('dlg').close()}
+  else if(t.id==='go')openQueue();
+  else if(t.id==='clear'){S.sel=[];save();render()}
+  else if(t.id==='reload')load(true);
+  else if(t.id==='bell')enableAlerts();
+});
+$('dlg').addEventListener('close',render);
+
+async function enableAlerts(){
+  if(!('Notification' in window)||!navigator.serviceWorker){toast('Este browser não suporta avisos');return}
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){toast('Avisos não autorizados');return}
+  const reg=await navigator.serviceWorker.ready;
+  try{
+    if('periodicSync' in reg){
+      await reg.periodicSync.register('jogos',{minInterval:6*36e5});
+      toast('Avisos ativos: vais saber quando houver jogos novos');
+    }else toast('Avisos ativos ao abrir a app (instala-a no ecrã inicial para verificar em segundo plano)');
+  }catch(err){toast('Instala a app no ecrã inicial para receber avisos em segundo plano')}
+  reg.active?.postMessage({known:S.seen||[]});
+}
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();
+}
+</script>
+</body>
+</html>
