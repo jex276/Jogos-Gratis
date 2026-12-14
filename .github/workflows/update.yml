@@ -2,7 +2,8 @@ name: Atualizar jogos grátis
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    # Uma vez por semana: quinta às 16:23 UTC, logo depois de a Epic trocar os jogos (16:00 UTC)
+    - cron: "23 16 * * 4"
   workflow_dispatch:
   push:
     branches: [main]

@@ -40,7 +40,7 @@ Interface, documentação, comentários e commits em **português de Portugal**.
 - **Repositório público** (exceção à regra "privado por omissão"): o GitHub Pages grátis só publica
   repositórios públicos. Não há nada privado no repo. Decisão de 2026-12-14 em [`memoria/decisoes.md`](memoria/decisoes.md).
 - **Não depende do Pi nem do HA**: sem clone em `/homeassistant/projetos/`, nada em `/config`.
-- **O bot do Actions faz commit direto no `main`** (só o `games.json`, de 3 em 3 horas). É a única
+- **O bot do Actions faz commit direto no `main`** (só o `games.json`, uma vez por semana). É a única
   exceção a "nunca trabalhar no main"; código e memória vão sempre por PR.
 - **Sem resgate automático:** a app abre a página de cada jogo e o Luís resgata. Bots de resgate
   violam as regras da Epic/Steam e partem com captchas (decisão de 2026-12-14).
@@ -59,5 +59,5 @@ sw.js                         Service worker (offline e avisos de jogos novos)
 manifest.webmanifest, icons/  Instalação como app
 games.json                    Gerado pelo Actions (não editar à mão)
 scripts/fetch.py              Vai buscar os jogos (Epic + GamerPower)
-.github/workflows/update.yml  Corre o fetch.py de 3 em 3 horas
+.github/workflows/update.yml  Corre o fetch.py à quinta-feira (semanal)
 ```
