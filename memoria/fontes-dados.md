@@ -22,5 +22,5 @@ metadata:
 `id` com prefixo da fonte (`epic-…`, `gp-…`): a app usa-o para lembrar "resgatado", "escondido" e "visto".
 **Não mudar o formato dos `id`**, senão o telemóvel perde o que já foi marcado.
 
-**Estado:** escrito, **por testar** contra as APIs reais (1.ª execução do Actions).
+**Estado:** testado no Actions a 2026-12-14 (22 jogos, sem erros). Lojas do GamerPower reconhecidas: Epic, Steam, GOG, Prime, itch.io, Ubisoft, Battle.net, EA, Android, iOS, VR, Sem DRM (`DRM-Free`), STOVE (pelo título).
 **Como aplicar:** se uma fonte mudar de formato, corrigir o `scripts/fetch.py`; o `errors[]` do `games.json` mostra qual falhou.

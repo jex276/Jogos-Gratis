@@ -2,7 +2,7 @@
 
 | Estado | Onde corre | Repo | Ligações |
 |---|---|---|---|
-| v0.1 · criado 2026-12-14 · PR em rascunho, ainda não publicado | Telemóvel Android (PWA no Chrome), alojada no GitHub Pages | `jex276/Jogos-Gratis` (público, ver Particularidades) | Nenhuma (autónomo) |
+| v0.1 publicada 2026-12-14 · v0.2 em PR #2 | Telemóvel Android (PWA no Chrome), alojada no GitHub Pages | `jex276/Jogos-Gratis` (público, ver Particularidades) | Nenhuma (autónomo) |
 
 Estas regras aplicam-se a quem trabalhar neste repositório, pessoa ou assistente (incluindo o Claude),
 em qualquer computador. Prioridade: o que o Luís diz > este ficheiro > regras gerais.

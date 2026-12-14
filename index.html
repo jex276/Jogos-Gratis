@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f1020;--card:#1a1b33;--line:#2b2d52;--ink:#eef0ff;--mute:#9a9cc4;--acc:#ffd23f;--ok:#3ddc97;
---epic:#e6e6e6;--steam:#66c0f4;--gog:#b36bff;--prime:#00a8e1;--itch:#fa5c5c;--ubisoft:#4c8dff;--android:#3ddc84;--outro:#9a9cc4}
+--epic:#e6e6e6;--steam:#66c0f4;--gog:#b36bff;--prime:#00a8e1;--itch:#fa5c5c;--ubisoft:#4c8dff;--android:#3ddc84;--stove:#ff7a29;--drm:#c9b27c;--vr:#ff5fa2;--outro:#9a9cc4}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 h1,h2,.disp{font-family:"Chakra Petch",system-ui,sans-serif;letter-spacing:.01em}
@@ -98,7 +98,7 @@ dialog::backdrop{background:rgba(5,5,15,.75)}
 
 <script>
 {
-const STORES={epic:['Epic Games','var(--epic)'],steam:['Steam','var(--steam)'],gog:['GOG','var(--gog)'],prime:['Prime Gaming','var(--prime)'],itch:['itch.io','var(--itch)'],ubisoft:['Ubisoft','var(--ubisoft)'],battlenet:['Battle.net','var(--outro)'],ea:['EA','var(--outro)'],android:['Android','var(--android)'],outro:['Outros','var(--outro)']};
+const STORES={epic:['Epic Games','var(--epic)'],steam:['Steam','var(--steam)'],gog:['GOG','var(--gog)'],prime:['Prime Gaming','var(--prime)'],itch:['itch.io','var(--itch)'],ubisoft:['Ubisoft','var(--ubisoft)'],battlenet:['Battle.net','var(--outro)'],ea:['EA','var(--outro)'],android:['Android','var(--android)'],ios:['iOS','var(--outro)'],stove:['STOVE','var(--stove)'],drm:['Sem DRM','var(--drm)'],vr:['VR','var(--vr)'],outro:['Outros','var(--outro)']};
 const KEY='jg-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'#';
