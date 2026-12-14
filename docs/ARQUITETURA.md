@@ -4,14 +4,14 @@
 flowchart LR
   E[API Epic] --> F
   G[API GamerPower] --> F
-  F[scripts/fetch.py<br>GitHub Actions, 3 em 3 h] -->|commit| J[games.json]
+  F[scripts/fetch.py<br>GitHub Actions, semanal] -->|commit| J[games.json]
   J --> P[GitHub Pages]
   P --> A[PWA no Android]
   A -->|abre| L[Página da loja]
 ```
 
 - **Recolha:** `.github/workflows/update.yml` corre o `scripts/fetch.py` (só biblioteca padrão do Python)
-  aos 17 min de cada 3 horas, à mão (*Run workflow*) e quando o script muda. Só faz commit se a lista mudou.
+  à quinta-feira às 16:23 UTC (logo depois de a Epic trocar os jogos), à mão (*Run workflow*) e quando o script muda. Só faz commit se a lista mudou.
 - **App:** `index.html` lê o `games.json` da mesma origem. Estado no `localStorage` (chave `jg-v1`):
   `claimed`, `hidden`, `sel`, `seen`, `tab`, `stores`. Última lista guardada em `jg-v1-data` para uso offline.
 - **Service worker (`sw.js`):** guarda a app para abrir offline; o `games.json` vai sempre à rede.
